@@ -1,0 +1,143 @@
+{
+  "tables": [
+    {
+      "name": "Department",
+      "num_rows": 50,
+      "num_blocks": 10,
+      "rows_per_block": 5,
+      "attributes": [
+        {
+          "name": "DepartmentID",
+          "type": "varchar",
+          "is_unique": true,
+          "distinct_values": 50
+        },
+        {
+          "name": "Name",
+          "type": "varchar",
+          "is_unique": true,
+          "distinct_values": 50
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "Course",
+      "num_rows": 500,
+      "num_blocks": 100,
+      "rows_per_block": 5,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "varchar",
+          "is_unique": true,
+          "distinct_values": 500
+        },
+        {
+          "name": "Name",
+          "type": "varchar",
+          "is_unique": true,
+          "distinct_values": 500
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "Professor",
+      "num_rows": 1000,
+      "num_blocks": 200,
+      "rows_per_block": 5,
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "varchar",
+          "is_unique": true,
+          "distinct_values": 1000
+        },
+        {
+          "name": "Name",
+          "type": "varchar",
+          "is_unique": false,
+          "distinct_values": 950
+        },
+        {
+          "name": "DepartmentID",
+          "type": "varchar",
+          "is_unique": false,
+          "distinct_values": 50
+        }
+      ],
+      "indexes": [
+        {
+          "attributes": ["ID"],
+          "type": "hash",
+          "clustering": false,
+          "tree_height": null
+        },
+        {
+          "attributes": ["DepartmentID"],
+          "type": "btree",
+          "clustering": true,
+          "tree_height": 2
+        }
+      ]
+    },
+    {
+      "name": "Teaches",
+      "num_rows": 10000,
+      "num_blocks": 1000,
+      "rows_per_block": 10,
+      "attributes": [
+        {
+          "name": "ProfessorID",
+          "type": "varchar",
+          "is_unique": false,
+          "distinct_values": 1000
+        },
+        {
+          "name": "CourseID",
+          "type": "varchar",
+          "is_unique": false,
+          "distinct_values": 500
+        },
+        {
+          "name": "Semester",
+          "type": "varchar",
+          "is_unique": false,
+          "distinct_values": 4
+        }
+      ],
+      "indexes": [
+        {
+          "attributes": ["ProfessorID"],
+          "type": "hash",
+          "clustering": false,
+          "tree_height": null
+        },
+        {
+          "attributes": ["Semester"],
+          "type": "btree",
+          "clustering": true,
+          "tree_height": 2
+        }
+      ]
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{
+  "sql": "SELECT P.Name FROM Professor P, Teaches T WHERE P.ID = T.ProfessorID AND P.DepartmentID = 'CS' AND T.Semester = 'S1994'"
+}

@@ -1,0 +1,206 @@
+{
+  "tables": [
+    {
+      "name": "Student",
+      "num_rows": 1000,
+      "num_blocks": 100,
+      "rows_per_block": 10,
+      "attributes": [
+        {
+          "name": "indeks",
+          "type": "STRING",
+          "is_unique": true,
+          "distinct_values": 1000
+        },
+        {
+          "name": "ime",
+          "type": "STRING",
+          "is_unique": false,
+          "distinct_values": 800
+        },
+        {
+          "name": "smer",
+          "type": "STRING",
+          "is_unique": false,
+          "distinct_values": 5
+        },
+        {
+          "name": "prosek",
+          "type": "DOUBLE",
+          "is_unique": false,
+          "distinct_values": 300
+        },
+        {
+          "name": "godinaUpisa",
+          "type": "INT",
+          "is_unique": false,
+          "distinct_values": 10
+        }
+      ],
+      "indexes": [
+        {
+          "attributes": ["indeks"],
+          "type": "btree",
+          "clustering": true,
+          "tree_height": 3
+        },
+        {
+          "attributes": ["smer", "prosek"],
+          "type": "btree",
+          "clustering": false,
+          "tree_height": 3
+        },
+        {
+          "attributes": ["ime"],
+          "type": "hash",
+          "clustering": false,
+          "tree_height": null
+        }
+      ]
+    },
+    {
+      "name": "Ispit",
+      "num_rows": 8000,
+      "num_blocks": 800,
+      "rows_per_block": 10,
+      "attributes": [
+        {
+          "name": "ispitId",
+          "type": "INT",
+          "is_unique": true,
+          "distinct_values": 8000
+        },
+        {
+          "name": "studentIndeks",
+          "type": "STRING",
+          "is_unique": false,
+          "distinct_values": 1000
+        },
+        {
+          "name": "predmetId",
+          "type": "INT",
+          "is_unique": false,
+          "distinct_values": 80
+        },
+        {
+          "name": "ocena",
+          "type": "INT",
+          "is_unique": false,
+          "distinct_values": 6
+        },
+        {
+          "name": "datum",
+          "type": "DATE",
+          "is_unique": false,
+          "distinct_values": 600
+        }
+      ],
+      "indexes": [
+        {
+          "attributes": ["studentIndeks"],
+          "type": "btree",
+          "clustering": false,
+          "tree_height": 3
+        },
+        {
+          "attributes": ["predmetId", "ocena"],
+          "type": "hash",
+          "clustering": false,
+          "tree_height": null
+        }
+      ]
+    },
+    {
+      "name": "Predmet",
+      "num_rows": 80,
+      "num_blocks": 8,
+      "rows_per_block": 10,
+      "attributes": [
+        {
+          "name": "predmetId",
+          "type": "INT",
+          "is_unique": true,
+          "distinct_values": 80
+        },
+        {
+          "name": "naziv",
+          "type": "STRING",
+          "is_unique": true,
+          "distinct_values": 80
+        },
+        {
+          "name": "espb",
+          "type": "INT",
+          "is_unique": false,
+          "distinct_values": 5
+        },
+        {
+          "name": "katedra",
+          "type": "STRING",
+          "is_unique": false,
+          "distinct_values": 10
+        }
+      ],
+      "indexes": [
+        {
+          "attributes": ["predmetId"],
+          "type": "btree",
+          "clustering": true,
+          "tree_height": 2
+        },
+        {
+          "attributes": ["katedra"],
+          "type": "hash",
+          "clustering": false,
+          "tree_height": null
+        }
+      ]
+    },
+    {
+      "name": "Stipendija",
+      "num_rows": 300,
+      "num_blocks": 30,
+      "rows_per_block": 10,
+      "attributes": [
+        {
+          "name": "stipendijaId",
+          "type": "INT",
+          "is_unique": true,
+          "distinct_values": 300
+        },
+        {
+          "name": "studentIndeks",
+          "type": "STRING",
+          "is_unique": false,
+          "distinct_values": 300
+        },
+        {
+          "name": "tip",
+          "type": "STRING",
+          "is_unique": false,
+          "distinct_values": 4
+        },
+        {
+          "name": "iznos",
+          "type": "DOUBLE",
+          "is_unique": false,
+          "distinct_values": 20
+        }
+      ],
+      "indexes": [
+        {
+          "attributes": ["studentIndeks", "iznos"],
+          "type": "btree",
+          "clustering": false,
+          "tree_height": 3
+        },
+        {
+          "attributes": ["tip"],
+          "type": "hash",
+          "clustering": false,
+          "tree_height": null
+        }
+      ]
+    }
+  ]
+}
